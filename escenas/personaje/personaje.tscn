@@ -1,3 +1,25 @@
 [gd_scene format=3 uid="uid://cfkxepi05pn3y"]
 
+[ext_resource type="Script" uid="uid://8x553coiut60" path="res://escenas/personaje/personaje.gd" id="1_yv5yb"]
+[ext_resource type="Texture2D" uid="uid://dmbk1et80qixg" path="res://sprites/BIDR.png" id="2_wky4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifow5"]
+size = Vector2(18, 17)
+
 [node name="Personaje" type="CharacterBody2D" unique_id=1835134364]
+motion_mode = 1
+script = ExtResource("1_yv5yb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1225089556]
+position = Vector2(-4.7683716e-07, -4.7683716e-07)
+scale = Vector2(1.5384613, 1.5384613)
+texture = ExtResource("2_wky4x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=615368397]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ifow5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1769047051]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
