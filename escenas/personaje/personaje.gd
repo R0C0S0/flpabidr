@@ -1,12 +1,12 @@
 extends CharacterBody2D
-
+@onready var jumpsound = $AudioStreamPlayer2D
 signal died
 #a signal that we can send to other nodes, or to this node- this lets the main scene know santa has crashed
 
-const SPEED = 250.0
+const SPEED = 350.0
 #how fast santa flies forwards. change me!!
 
-const GRAVITY = 1500.0
+const GRAVITY = 1700.0
 #how strongly santa gets pulled down
 
 const FLAP_STRENGTH = -500.0
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = FLAP_STRENGTH
 		started = true
 		#we SET the y velocity here instead of adding to it, so all of the jumps seem the same
-
+		jumpsound.play()
 	if not started:
 		return
 

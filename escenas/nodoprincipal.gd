@@ -13,14 +13,15 @@ var icicle_list = []
 var score = 0 #NEW
 var game_over = false #NEW
 var can_restart = false #NEW
-
+static var high_score = 0
 @onready var player = $Personaje
 @onready var borders = $Bordes
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
-
+@onready var high_score_label = $UI/HighScoreNumber
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
+	high_score_label.text = str(high_score)
 	#whenever the player emits "died", run the function at the bottom of this script
 
 func _process(delta: float) -> void:
@@ -38,7 +39,7 @@ func _process(delta: float) -> void:
 		icicle_list.pop_front().queue_free()
 
 	#press space to try again once we've crashed (NEW)
-	if can_restart and Input.is_action_just_pressed("jump"):
+	if can_restart and Input.is_action_just_pressed("saltar"):
 		get_tree().reload_current_scene()
 
 func spawn_icicles(x: float) -> void:
@@ -52,6 +53,10 @@ func spawn_icicles(x: float) -> void:
 func _on_scored() -> void: #NEW
 	score += 1
 	score_label.text = str(score)
+
+	if score > high_score:
+		high_score = score
+		high_score_label.text = str(high_score)
 
 func _on_player_died() -> void: #NEW
 	game_over = true
